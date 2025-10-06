@@ -1,48 +1,149 @@
-<p align="center">
-  <img src="https://files.catbox.moe/b368pe.png" alt="Ryuhan Lain" width="150"/>
-</p>
+# NGSPAM - Unified NGL Link Spammer
 
-<h1 align="center">💧 NGSPAM V1.0</h1>
-<p align="center">Ngl Spamer Message 1sec/message!</p>
+## Apa Itu NGL?
 
-<p align="center">
-  <a href="https://github.com/ryuhandev/ngl/stargazers"><img src="https://img.shields.io/github/stars/ryuhandev/ngl?style=flat-square&logo=github" alt="GitHub Stars"/></a>
-  <a href="https://github.com/ryuhandev/ngl/issues"><img src="https://img.shields.io/github/issues/ryuhandev/ngl?style=flat-square&logo=github" alt="GitHub Issues"/></a>
-  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License"/>
-</p>
+NGL (disingkat dari "No Good Links" atau "Not Gonna Lie") adalah platform anonim yang memungkinkan pengguna untuk mengirim pertanyaan dan pesan secara anonim ke pengguna lain melalui tautan profil mereka. Pengguna dapat berbagi tautan NGL mereka di media sosial, dan siapa pun yang memiliki tautan tersebut dapat mengirimi mereka pesan anonim.
 
----
+**NGSPAM** adalah alat yang dikembangkan untuk tujuan edukasi dan pengujian keamanan terhadap layanan NGL. Alat ini memungkinkan pengiriman pesan berulang-ulang ke profil NGL tertentu untuk menguji batas dan keamanan layanan.
 
-⚠️Warning: Tools ini hanya untuk edukasi semata, jangan diperjual belikan atau disalahgunakan untuk mencemari nama baik seseorang!
+> **CATATAN PENTING**: Alat ini hanya boleh digunakan untuk tujuan edukasi dan pengujian keamanan. Penyalahgunaan alat ini terhadap orang lain adalah ilegal dan tidak etis. Pengguna bertanggung jawab penuh atas penggunaan alat ini.
 
-jika anda melihat oknum yang menjual/menyalahgunakan script ini, bisa laporkan ke telegram saya [Ryuhan Minamoto](https://t.me/ryuhanwired)
+## Fitur
 
----
+### Mode Dasar
+- Pengiriman pesan berulang ke profil NGL target
+- Pembatasan jumlah pengiriman untuk mencegah spam berlebihan
+- Tampilan antarmuka yang menarik dengan warna
+- Deteksi dan penanganan pembatasan kecepatan (rate limiting)
 
-**Creators Contact:**  :bust_in_silhouette:
-> [Github](https://github.com/ryuhandev)  
-> [Telegram](https://t.me/ryuhanwired)   
-> [Facebook](https://www.facebook.com/ryuhann)
+### Mode Lanjutan
+- **Multithreading**: Dukungan untuk pengiriman pesan secara bersamaan menggunakan banyak thread
+- **Wordlist Support**: Dukungan untuk menggunakan file berisi daftar pesan yang akan dikirim secara acak
+- **Proxy Support**: Dukungan untuk menggunakan daftar proxy untuk menghindari pemblokiran
+- **User Agent Randomizer**: Mengubah-ubah user agent secara acak untuk menghindari deteksi
+- **Command-line Interface**: Dukungan untuk argumen baris perintah untuk konfigurasi cepat
+- **Delay yang dapat dikonfigurasi**: Dukungan untuk delay variabel antar pengiriman
+- **Antarmuka Interaktif**: Tampilan yang informatif dengan detail statistik
+- **Rate Limiting Handling**: Penanganan pembatasan kecepatan secara otomatis
+- **Header Dinamis**: Update otomatis header permintaan
 
----
+### Keunggulan Versi Unified
+- **Satu file utama**: Semua fungsionalitas tergabung dalam satu file `ngl_unified.py`
+- **Pemilihan mode**: Pilih antara mode dasar atau mode lanjutan saat menjalankan program
+- **Keamanan**: Semua validasi parameter dan penanganan error tetap terjaga
+- **Efisiensi**: Struktur proyek yang lebih ringkas dan mudah dikelola
 
-### bagi yang baru download termux :package:
-1. khusus bagi yang baru install termux yang belum ngerti pemasangan bisa langsung copy teks dibawah lalu paste aja, langsung otomatis install + jalanin scriptnya.
-```
-pkg upgrade -y && pkg update -y && pkg install python -y && pkg install git -y && git clone https://github.com/ryuhandev/ngl.git && cd ngl && pip install -r requirements.txt && python ngl.py
-```
----
+## Instalasi
 
-### untuk yang sudah install  :package:
-1. ini khusus yang sudah install package diatas. jadi ga perlu install ulang di cara nomor 1 tadi, langsung jalanin aja pake teks dibawah
-```
-cd ngl && python ngl.py
-```
+### Prasyarat
+- Python 3.6 atau lebih tinggi
+- pip (Python package installer)
 
-### bagi yang error saat runing  :package:
-1. bagi yang error pas jalanin python ngl.py silahkan install dulu dibawah ini, lalu jalankan ulang
-```
-pip install -r requirements.txt
-```
+### Langkah-langkah Instalasi
 
-***
+1. **Clone atau download repositori ini**:
+   ```bash
+   git clone <url-repositori>
+   cd ngl
+   ```
+
+2. **Install dependensi**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Atau instal satu per satu**:
+   ```bash
+   pip install requests pyfiglet colorama
+   ```
+
+## Cara Menjalankan
+
+### Menu Utama
+Jalankan file `run_ngl.bat` untuk membuka menu pilihan mode.
+
+### Mode Dasar
+1. Jalankan dengan perintah:
+   ```bash
+   python ngl_unified.py
+   ```
+   Pilih opsi "1. Basic Mode (original)" ketika diminta memilih mode.
+2. Ikuti instruksi di layar:
+   - Masukkan username target dari profil NGL
+   - Masukkan pesan yang ingin dikirim
+   - Tentukan jumlah maksimal pengiriman
+   - Atur delay antar pengiriman
+   - Konfirmasi pengiriman
+
+### Mode Lanjutan
+#### 1. Menggunakan antarmuka interaktif:
+   ```bash
+   python ngl_unified.py
+   ```
+   Pilih opsi "2. Advanced Mode (with all features)" ketika diminta memilih mode.
+
+#### 2. Menggunakan argumen baris perintah:
+
+   **Contoh penggunaan dasar**:
+   ```bash
+   python ngl_unified.py -u target_username -m "pesan yang dikirim"
+   ```
+
+   **Contoh dengan wordlist**:
+   ```bash
+   python ngl_unified.py -u target_username -mw "wordlist.txt"
+   ```
+
+   **Contoh dengan proxy**:
+   ```bash
+   python ngl_unified.py -u target_username -m "pesan" -p "proxylist.txt"
+   ```
+
+   **Contoh dengan multithreading**:
+   ```bash
+   python ngl_unified.py -u target_username -m "pesan" -t 5 -a 1000 -d 0.5
+   ```
+
+   **Parameter lengkap**:
+   - `-u`, `--username`: Username target NGL
+   - `-m`, `--message`: Pesan yang akan dikirim
+   - `-mw`, `--wordlist`: File berisi daftar pesan acak
+   - `-p`, `--proxy`: File berisi daftar proxy
+   - `-t`, `--threads`: Jumlah thread untuk multithreading (maksimal 10)
+   - `-a`, `--attempts`: Jumlah maksimal percobaan
+   - `-d`, `--delay`: Delay antar pengiriman dalam detik
+
+## File Konfigurasi
+
+### wordlist.txt
+File ini berisi daftar pesan yang akan dikirim secara acak. Setiap baris dianggap sebagai pesan terpisah.
+
+### proxylist.txt
+File ini berisi daftar proxy dalam format `IP:port`, satu per baris. Gunakan untuk menghindari pemblokiran IP.
+
+## Struktur Proyek
+
+Proyek ini terdiri dari beberapa file penting:
+
+- `ngl_unified.py`: File utama yang menyatukan semua fungsionalitas
+- `startup.py`: File utilitas untuk kompatibilitas Windows
+- `run_ngl.bat`: File eksekusi dengan pemilihan mode
+- `setup.bat`: File setup untuk instalasi dependensi
+- `README.md`: Dokumentasi proyek
+- `requirements.txt`: Daftar dependensi Python
+- `wordlist.txt`: File contoh untuk daftar pesan acak
+- `proxylist.txt`: File contoh untuk daftar proxy
+
+## Peringatan dan Tanggung Jawab
+
+> **PERINGATAN**: Penggunaan alat ini untuk menyakiti, mengganggu, atau melakukan tindakan ilegal terhadap orang lain sangat tidak dianjurkan dan mungkin melanggar hukum.
+
+Pengembang tidak bertanggung jawab atas penyalahgunaan alat ini. Gunakan secara bijak dan hanya untuk tujuan edukasi dan pengujian keamanan.
+
+## Kontribusi
+
+Jika Anda ingin berkontribusi pada proyek ini, silakan buat pull request dengan perubahan yang ingin Anda tambahkan. Pastikan kode Anda mengikuti praktik terbaik dan menambahkan fungsi yang bermanfaat.
+
+## Lisensi
+
+Proyek ini disediakan sebagai alat edukasi. Gunakan secara bertanggung jawab.
