@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NGSPAM - Unified NGL Link Spammer
 
 ## Apa Itu NGL?
@@ -147,3 +148,6 @@ Jika Anda ingin berkontribusi pada proyek ini, silakan buat pull request dengan 
 ## Lisensi
 
 Proyek ini disediakan sebagai alat edukasi. Gunakan secara bertanggung jawab.
+=======
+# nglspam-advence
+>>>>>>> f311f5615ff77e4c331d72c53f3bf15d29a10d4f
