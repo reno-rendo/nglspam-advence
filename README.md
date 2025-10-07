@@ -44,7 +44,7 @@ NGL (disingkat dari "No Good Links" atau "Not Gonna Lie") adalah platform anonim
 
 1. **Clone atau download repositori ini**:
    ```bash
-   git clone <url-repositori>
+   git clone https://github.com/reno-rendo/nglspam-advence.git
    cd ngl
    ```
 
